@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Audio Elements -->
+    <audio id="notificationSound" src="notification.mp3" preload="auto"></audio>
+    <audio id="completeSound" src="complete.wav" preload="auto"></audio>
+</head>
+<body>
+    <div class="europe-background"></div>
+    <div class="container">
+        <header>
+            <h1>Aplikasi To-Do List</h1>
+            <button id="darkModeToggle">Toggle Dark Mode</button>
+        </header>
+        <div class="search-filter">
+            <input type="text" id="taskSearch" placeholder="Cari tugas...">
+            <select id="filterPriority">
+                <option value="all">Semua Prioritas</option>
+                <option value="high">Tinggi</option>
+                <option value="medium">Sedang</option>
+                <option value="low">Rendah</option>
+            </select>
+            <select id="filterStatus">
+                <option value="all">Semua Status</option>
+                <option value="not_started">Belum Dimulai</option>
+                <option value="in_progress">Sedang Dikerjakan</option>
+                <option value="completed">Selesai</option>
+            </select>
+        </div>
+        <form id="taskForm">
+            <input type="text" id="taskTitle" placeholder="Judul Tugas" required>
+            <textarea id="taskDescription" placeholder="Deskripsi Singkat"></textarea>
+            <select id="taskCategory" class="form-select">
+                <option value="personal">Personal</option>
+                <option value="work">Kerja</option>
+                <option value="school">Sekolah</option>
+                <option value="other">Lainnya</option>
+            </select>
+            <select id="taskPriority" class="form-select">
+                <option value="low">Rendah</option>
+                <option value="medium">Sedang</option>
+                <option value="high">Tinggi</option>
+            </select>
+            <input type="datetime-local" id="taskDeadline" required>
+            <select id="taskStatus" class="form-select">
+                <option value="not_started">Belum Dimulai</option>
+                <option value="in_progress">Sedang Dikerjakan</option>
+                <option value="completed">Selesai</option>
+                <option value="on_hold">Ditunda</option>
+            </select>
+            <div class="notification-settings card">
+                <label><input type="checkbox" id="enableNotifications"> Aktifkan Notifikasi</label>
+                <select id="notificationTime">
+                    <option value="5">5 menit sebelum</option>
+                    <option value="15">15 menit sebelum</option>
+                    <option value="30">30 menit sebelum</option>
+                    <option value="60">1 jam sebelum</option>
+                    <option value="1440">1 hari sebelum</option>
+                </select>
+            </div>
+            <button type="submit">Tambah Tugas</button>
+        </form>
+        <div id="notifications"></div>
+        <div id="audioStatus" class="audio-status">Suara notifikasi aktif 🔊</div>
+        <div id="taskList"></div>
+        <div class="quick-actions">
+            <div class="btn-group">
+                <button id="showAllBtn" class="btn-blue">Tampilkan Semua</button>
+                <button id="showTodayBtn" class="btn-orange">Tugas Hari Ini</button>
+            </div>
+            <div class="btn-group">
+                <button id="showImportantBtn" class="btn-red">Prioritas Tinggi</button>
+                <button id="testNotificationBtn" class="btn-purple">Test Suara Notifikasi</button>
+            </div>
+            <button id="clearAllBtn" class="btn-danger">Hapus Semua</button>
+        </div>
+        <div class="menu-container">
+            <div class="menu-row">
+                <button id="saveBtn" class="btn-green">Simpan Tugas</button>
+                <button id="loadBtn" class="btn-green">Muattugas Tersimpan</button>
+                <button id="backupBtn" class="btn-blue">Backup Data</button>
+            </div>
+            <div class="menu-row">
+                <input type="file" id="uploadFile" accept=".json" class="file-input">
+                <label class="sound-toggle">
+                    <input type="checkbox" id="enableSound" checked>
+                    <span class="toggle-label">🔊 Suara</span>
+                </label>
+                <div class="audio-controls">
+                    <input type="file" id="uploadNotificationSound" accept="audio/*" hidden>
+                    <input type="file" id="uploadCompleteSound" accept="audio/*" hidden>
+                    <button onclick="document.getElementById('uploadNotificationSound').click()">Ubah Suara Notif</button>
+                    <button onclick="document.getElementById('uploadCompleteSound').click()">Ubah Suara Selesai</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
